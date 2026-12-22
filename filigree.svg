@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130">
+<defs>
+<linearGradient id="a"><stop stop-color="#d7a445"/><stop offset=".38" stop-color="#fff1ab"/><stop offset=".72" stop-color="#cb8629"/><stop offset="1" stop-color="#ffe79a"/></linearGradient>
+<g id="vine" stroke="url(#a)" fill="none" stroke-width="1.5">
+<path d="M6 6H126M7 12H51Q67 13 69 25C72 38 51 38 54 26Q57 20 62 26M71 13Q83 22 103 12M20 23Q42 15 51 39Q32 40 20 23Z"/>
+<path fill="url(#a)" d="M21 22Q38 20 45 33Q32 31 21 22ZM82 14Q95 26 112 13Q99 18 82 14Z"/>
+<circle cx="122" cy="6" r="2.6" fill="url(#a)"/></g>
+</defs>
+<use href="#vine"/><use href="#vine" transform="matrix(0 1 1 0 0 0)"/>
+<path fill="none" stroke="url(#a)" stroke-width="2" d="M26 26Q31 54 56 56Q54 31 26 26ZM9 80A71 71 0 0 0 80 9"/>
+<path fill="url(#a)" d="M29 29Q50 39 50 50Q38 48 29 29ZM6 0L15 6L6 15L0 6ZM61 56L73 73L56 61Z"/>
+</svg>

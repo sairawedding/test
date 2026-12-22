@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SaiRa//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:saira-20270212T160600Z@wedding.local
+DTSTAMP:20261220T183000Z
+SEQUENCE:1
+DTSTART:20270212T160600Z
+DTEND:20270212T170600Z
+SUMMARY:Sai Tejasri & Rakesh | Sumuhurtham
+LOCATION:Reflections Banquet Hall\, 215 Advantage Drive\, Suite 100\, 
+ Cumming\, GA 30040
+DESCRIPTION:Mesha Lagnam. Lunch follows. Calendar hold only. End time 
+ is approximate.
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

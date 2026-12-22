@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 98">
+<defs><g id="bud" fill="none" stroke="#d9ac61" opacity=".14" stroke-width="1">
+<path d="M0 13Q-11 6 0-9Q11 6 0 13ZM0 13Q-14 11-15-2Q-7 0-5 4M0 13Q14 11 15-2Q7 0 5 4"/><path d="M-9 17H9M-3 21H3M0-15V-12"/></g></defs>
+<use href="#bud" x="49" y="22"/><use href="#bud" x="0" y="71"/><use href="#bud" x="98" y="71"/>
+</svg>

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SaiRa//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:saira-20270214T153000Z@wedding.local
+DTSTAMP:20261220T183000Z
+SEQUENCE:2
+DTSTART:20270214T153000Z
+DTEND:20270214T163000Z
+SUMMARY:Sai Tejasri & Rakesh | Satyanarayana Swamy Vratham
+LOCATION:Family residence\, 4653 Amethyst Cv\, Kennesaw\, GA 30144
+DESCRIPTION:Satyanarayana Swamy Vratham. Calendar hold only. End time 
+ is approximate.
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
