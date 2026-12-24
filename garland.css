@@ -90,7 +90,7 @@ dialog{box-shadow:inset 0 0 0 5px #ffefec,inset 0 0 0 6px #c4954f}
 }
 @media(max-width:900px){
  .schedule{max-width:550px;padding:0;margin-top:38px;margin-bottom:40px;width:93%}.schedule article{padding:36px 14px}.actions button{font-size:12px;padding:10px 13px}
- #bless{padding:56px max(24px,7vw) 32px}.gifts{padding:48px 0 0}
+ #bless{padding:56px max(24px,7vw) 40px;display:flex;flex-direction:column}.gifts{order:-1;padding:0 0 36px}
  #thanks{font-size:22px}
 }
 @media(max-aspect-ratio:1/1){
