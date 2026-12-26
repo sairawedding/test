@@ -252,8 +252,8 @@ function showDialog(wish){
  if(pending){modal.showModal();return}
  blessing=wish;saved=false;form.reset();shareBox.hidden=true;$('.waBackup .copyresult').replaceChildren()
  statusLine.textContent='';saveBtn.disabled=false;$('#waOptions').hidden=false
- fields.note.setCustomValidity('');$('#attendance').hidden=wish;fields.guests.disabled=wish;$('#number').hidden=false;fields.note.required=wish
- for(const input of form.querySelectorAll('input,textarea,select'))if(input!==fields.guests)input.disabled=wish&&!!input.closest('#attendance')
+ fields.note.setCustomValidity('');$('#attendance').hidden=wish;fields.guests.disabled=wish;fields.kids.disabled=wish;$('#number').hidden=false;fields.note.required=wish
+ for(const input of form.querySelectorAll('input,textarea,select'))if(input!==fields.guests&&input!==fields.kids)input.disabled=wish&&!!input.closest('#attendance')
  touched.clear();updateSteps()
  $('#modalTitle').textContent=wish?lang('Your blessing','మీ ఆశీస్సులు'):lang('Celebrate with us','మా వేడుకకు రండి')
  saveBtn.textContent=wish?lang('Send blessing','ఆశీస్సులు పంపండి'):lang('Send RSVP','జవాబు పంపండి')
@@ -262,7 +262,7 @@ function showDialog(wish){
 }
 $$('.rsvp').forEach(x=>x.onclick=()=>showDialog(false))
 on('#message',()=>showDialog(true));on('dialog[aria-labelledby=modalTitle] .close',()=>modal.close())
-fields.reply.onchange=()=>{$('#number').hidden=fields.guests.disabled=fields.reply.value==='no'}
+fields.reply.onchange=()=>{$('#number').hidden=fields.guests.disabled=fields.kids.disabled=fields.reply.value==='no'}
 form.oninput=e=>{if(e.target.name)touched.add(e.target.name);updateSteps();fields.note.setCustomValidity('');shareBox.hidden=true;$('#waOptions').hidden=false;statusLine.textContent='';replyId=crypto.randomUUID()}
 function valid(){
  if(blessing&&!fields.note.value.trim())fields.note.setCustomValidity(lang('Please write a blessing.','మీ ఆశీస్సులు రాయండి.'))
@@ -270,7 +270,7 @@ function valid(){
 }
 function payload(){
  const attendance=blessing?'wish':fields.reply.value
- return {id:replyId,guest:fields.guest.value.trim(),attendance,guests:blessing||attendance==='no'?0:Number(fields.guests.value),message:fields.note.value.trim()}
+ return {id:replyId,guest:fields.guest.value.trim(),attendance,guests:blessing||attendance==='no'?0:Number(fields.guests.value),kids:blessing||attendance==='no'?0:Number(fields.kids.value),message:fields.note.value.trim()}
 }
 form.onsubmit=async ev=>{
  ev.preventDefault()
@@ -283,7 +283,7 @@ form.onsubmit=async ev=>{
  const control=new AbortController(),timeout=setTimeout(()=>control.abort(),12000)
  try{
   const choice=fields.reply.selectedOptions[0].textContent
-  const body=blessing?{type:'wish',name:data.guest,message:data.message}:{type:'rsvp',name:data.guest,phone:fields.phone.value.trim(),email:fields.email.value.trim(),attending:data.attendance==='no'?'No':'Yes',guests:String(data.guests),children:'',rootingFor:fields.root.value,message:'['+choice+'] '+data.message}
+  const body=blessing?{type:'wish',name:data.guest,message:data.message}:{type:'rsvp',name:data.guest,phone:fields.phone.value.trim(),email:fields.email.value.trim(),attending:data.attendance==='no'?'No':'Yes',guests:String(data.guests),children:String(data.kids),rootingFor:fields.root.value,message:'['+choice+'] '+data.message}
   const res=await send(body)
   if(!res||!res.ok)throw Error()
   saved=true
@@ -303,7 +303,7 @@ form.onsubmit=async ev=>{
 function whatsapp(){
  if(!saved&&!valid())return
  const data=payload(),lines=[lang('Dear Sai Tejasri & Rakesh,','ప్రియమైన సాయి తేజ శ్రీ, రాకేష్‌కి,'),'']
- if(!blessing){lines.push('RSVP – '+fields.reply.selectedOptions[0].textContent);if(data.guests)lines.push(lang('Guests – ','అతిథులు – ')+data.guests);lines.push('')}
+ if(!blessing){lines.push('RSVP – '+fields.reply.selectedOptions[0].textContent);if(data.guests)lines.push(lang('Adults – ','పెద్దలు – ')+data.guests);if(data.kids)lines.push(lang('Kids – ','పిల్లలు – ')+data.kids);lines.push('')}
  if(data.message)lines.push(data.message,'')
  lines.push(data.guest,'#SaiRa')
  const note=lines.join('\n')
